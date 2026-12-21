@@ -2,8 +2,8 @@
 	"schemaVersion": 1,
 	"id": "my_creatures",
 	"version": "${version}",
-	"name": "Magma Hound",
-	"description": "كلب الحمم (Magma Hound) — مولّد آلياً",
+	"name": "SwiftBirdRoyal",
+	"description": "طائر السريع الملكي (SwiftBirdRoyal) — مولّد آلياً",
 	"authors": [
 		"Fabric Mod Builder"
 	],

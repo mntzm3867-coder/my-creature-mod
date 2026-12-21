@@ -14,67 +14,37 @@ import net.minecraft.world.entity.animal.armadillo.Armadillo;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
-import net.mycreatures.entity.MagmaHoundEntity;
+import net.mycreatures.entity.C5Bird9Entity;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
-import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.entity.SpawnPlacements;
-
-/**
- * قواعد الظهور المولّدة — فحص إضاءة/ارتفاع/ليل + تسجيل في البيومات.
- */
-class GenSpawnRules {
-	static boolean checkSpawnRules(EntityType<? extends MagmaHoundEntity> type, net.minecraft.world.level.ServerLevelAccessor level,
-			net.minecraft.world.entity.MobSpawnType reason, net.minecraft.core.BlockPos pos, net.minecraft.util.RandomSource random) {
-		int blockLight = level.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, pos);
-		int skyLight = level.getBrightness(net.minecraft.world.level.LightLayer.SKY, pos) - level.getSkyDarken();
-		int effLight = Math.max(blockLight, skyLight);
-		boolean light = effLight >= 0 && effLight <= 7;
-		boolean height = pos.getY() >= 0 && pos.getY() <= 255;
-		boolean night = level.getDayTime() % 24000L > 13000L && level.getDayTime() % 24000L < 23000L;
-		boolean time = false == night;
-		return light && height && time && net.minecraft.world.entity.Mob.checkMobSpawnRules(type, level, reason, pos, random);
-	}
-}
 
 public class MyCreaturesMod implements ModInitializer {
 	public static final String MOD_ID = "my_creatures";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-	public static final EntityType<MagmaHoundEntity> MAGMA_HOUND = Registry.register(BuiltInRegistries.ENTITY_TYPE,
-			ResourceLocation.fromNamespaceAndPath(MOD_ID, "magma_hound"),
-			EntityType.Builder.of(MagmaHoundEntity::new, MobCategory.CREATURE)
-					.sized(1.29F, 1.51F)
-					.build("magma_hound"));
+	public static final EntityType<C5Bird9Entity> C5_BIRD_9 = Registry.register(BuiltInRegistries.ENTITY_TYPE,
+			ResourceLocation.fromNamespaceAndPath(MOD_ID, "c5_bird_9"),
+			EntityType.Builder.of(C5Bird9Entity::new, MobCategory.CREATURE)
+					.sized(0.79F, 1.19F)
+					.build("c5_bird_9"));
 
-	public static final Item MAGMA_HOUND_SPAWN_EGG = Registry.register(BuiltInRegistries.ITEM,
-			ResourceLocation.fromNamespaceAndPath(MOD_ID, "magma_hound_spawn_egg"),
-			new SpawnEggItem(MAGMA_HOUND, 0x8B0000, 0xFFD700, new Item.Properties()));
+	public static final Item C5_BIRD_9_SPAWN_EGG = Registry.register(BuiltInRegistries.ITEM,
+			ResourceLocation.fromNamespaceAndPath(MOD_ID, "c5_bird_9_spawn_egg"),
+			new SpawnEggItem(C5_BIRD_9, 0x8B0000, 0xFFD700, new Item.Properties()));
 
 	@Override
 	public void onInitialize() {
 		AttributeSupplier.Builder attrs = net.minecraft.world.entity.animal.armadillo.Armadillo.createAttributes()
-				.add(Attributes.MAX_HEALTH, 300D)
-				.add(Attributes.MOVEMENT_SPEED, 0.3D)
-				.add(Attributes.ATTACK_DAMAGE, 8D)
-				.add(Attributes.SCALE, 1.4D);
-		FabricDefaultAttributeRegistry.register(MAGMA_HOUND, attrs);
+				.add(Attributes.MAX_HEALTH, 17D)
+				.add(Attributes.MOVEMENT_SPEED, 0.45D)
+				.add(Attributes.ATTACK_DAMAGE, 4D)
+				.add(Attributes.SCALE, 1D);
+		FabricDefaultAttributeRegistry.register(C5_BIRD_9, attrs);
 
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register(entries -> {
-			entries.accept(MAGMA_HOUND_SPAWN_EGG);
+			entries.accept(C5_BIRD_9_SPAWN_EGG);
 		});
-		// تسجيل الظهور الطبيعي المولّد
-		SpawnPlacements.register(MyCreaturesMod.MAGMA_HOUND,
-			SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-			GenSpawnRules::checkSpawnRules);
-		BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld(), MobCategory.CREATURE,
-			MyCreaturesMod.MAGMA_HOUND, 100,
-			1, 3);
-		LOGGER.info("my_creatures: magma_hound registered for MC 1.21.1");
+
+		LOGGER.info("my_creatures: c5_bird_9 registered for MC 1.21.1");
 	}
 }

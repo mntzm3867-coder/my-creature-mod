@@ -1,4 +1,4 @@
-# كلب الحمم (Magma Hound)
+# طائر السريع الملكي (SwiftBirdRoyal)
 
 مود ماين كرافت Fabric مولّد آلياً بواسطة موقع مولّد المودات (ملف واحد بلا خوادم).
 
@@ -6,12 +6,12 @@
 - إصدار ماين كرافت: **1.21.1** (Java 21)
 - Fabric Loader: 0.20.1 — Loom: 1.20.2 — Fabric API: 0.116.19+1.21.1
 - mappings: موانغ الرسمية عبر loom.officialMojangMappings()
-- معرّف المود: `my_creatures` — الكائن: `my_creatures:magma_hound`
+- معرّف المود: `my_creatures` — الكائن: `my_creatures:c5_bird_9`
 - الحركة: بدون GeckoLib — المجسم ثابت
 
 ## الاستخدام في اللعبة
-1. بيضة الاستدعاء في تبويب بيض الاستدعاء الإبداعي: `/give @s my_creatures:magma_hound_spawn_egg`
-2. استدعاء مباشر: `/summon my_creatures:magma_hound`
+1. بيضة الاستدعاء في تبويب بيض الاستدعاء الإبداعي: `/give @s my_creatures:c5_bird_9_spawn_egg`
+2. استدعاء مباشر: `/summon my_creatures:c5_bird_9`
 
 ## البناء محلياً
 ```
