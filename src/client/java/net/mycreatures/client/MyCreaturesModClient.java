@@ -8,16 +8,16 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.mycreatures.MyCreaturesMod;
-import net.mycreatures.entity.MyCreatureEntity;
+import net.mycreatures.entity.MagmaHoundEntity;
 
 public class MyCreaturesModClient implements ClientModInitializer {
-	public static final ModelLayerLocation MY_CREATURE_LAYER = new ModelLayerLocation(
-			ResourceLocation.fromNamespaceAndPath(MyCreaturesMod.MOD_ID, "my_creature"), "main");
+	public static final ModelLayerLocation MAGMA_HOUND_LAYER = new ModelLayerLocation(
+			ResourceLocation.fromNamespaceAndPath(MyCreaturesMod.MOD_ID, "magma_hound"), "main");
 
 	@Override
 	public void onInitializeClient() {
-		EntityModelLayerRegistry.registerModelLayer(MY_CREATURE_LAYER, MyCreatureModel::createBodyLayer);
-		EntityRendererRegistry.register(MyCreaturesMod.MY_CREATURE, MyCreatureRenderer::new);
+		EntityModelLayerRegistry.registerModelLayer(MAGMA_HOUND_LAYER, MagmaHoundModel::createBodyLayer);
+		EntityRendererRegistry.register(MyCreaturesMod.MAGMA_HOUND, MagmaHoundRenderer::new);
 
 	}
 }
